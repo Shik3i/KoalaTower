@@ -13,7 +13,7 @@
 	import { APP_VERSION } from '$lib/version';
 	import { shouldShowWhatsNew, readSeenVersion, writeSeenVersion } from '$lib/stores/whatsNew';
 
-	let { suppressFirstRun = false } = $props<{ suppressFirstRun?: boolean }>();
+	let { suppressFirstRun = false }: { suppressFirstRun?: boolean } = $props();
 	let open = $state(false);
 	let dialogEl = $state<HTMLDivElement | null>(null);
 
