@@ -1,15 +1,19 @@
 /// <reference lib="webworker" />
 
-import { build, files, version } from '$service-worker';
+import { assets, immutable } from '$app/manifest';
+import { version } from '$app/env';
 import { buildAppShellUrls, getFlatlandCacheName, shouldBypassServiceWorkerCache } from '$lib/pwa/serviceWorker';
 
 const sw = self as unknown as ServiceWorkerGlobalScope;
 const CACHE_NAME = getFlatlandCacheName(version);
-const APP_SHELL = buildAppShellUrls(['/', '/manifest.json'], build, files);
+// kit 3 exports `{ path }` objects; the cache helpers work on plain strings.
+const IMMUTABLE = immutable.map((entry) => entry.path);
+const ASSETS = assets.map((entry) => entry.path);
+const APP_SHELL = buildAppShellUrls(['/', '/manifest.json'], IMMUTABLE, ASSETS);
 
 // Content-hashed build assets + bundled static files never change for a given
 // URL, so they're safe to serve cache-first. Looked up as a Set for O(1) checks.
-const PRECACHED = new Set<string>([...build, ...files]);
+const PRECACHED = new Set<string>([...IMMUTABLE, ...ASSETS]);
 
 // ── Install: precache the app shell resiliently ─────────────────────────────
 // `cache.addAll` is atomic — a single failing URL aborts the WHOLE precache and

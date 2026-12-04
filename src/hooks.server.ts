@@ -1,7 +1,7 @@
-import { building, dev } from '$app/environment';
+import { building, dev } from '$app/env';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Handle, HandleServerError } from '@sveltejs/kit';
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 import { logServerError } from '$lib/server/errorLog';
 
 /**
@@ -101,16 +101,28 @@ export const handle: Handle = async ({ event, resolve }) => {
  * fields are stored (see logServerError); never cookies, bodies, or secrets.
  * Logging itself fails safely and cannot crash the response.
  */
-export const handleError: HandleServerError = ({ error, event, status, message }) => {
+export const handleError: HandleServerError = ({ kind, error, event }) => {
+	// kit 3 passes a discriminated CaughtError (kind + payload) instead of {error, status, message}.
+	const status =
+		kind === 'framework' || kind === 'validation' ? error.status : 500;
+	const message =
+		kind === 'framework' || kind === 'validation'
+			? error.message
+			: kind === 'app'
+				? error.message
+				: error instanceof Error
+					? error.message
+					: 'Internal Error';
+
 	logServerError({
 		level: 'error',
 		source: 'hooks.handleError',
-		message: error instanceof Error ? error.message : String(message ?? error),
+		message,
 		stack: error instanceof Error ? (error.stack ?? null) : null,
 		route: event.url?.pathname ?? null,
 		method: event.request?.method ?? null,
-		status: typeof status === 'number' ? status : 500,
+		status,
 		userAgent: event.request?.headers?.get('user-agent') ?? null
 	});
-	return { message: message ?? 'Internal Error' };
+	return { message };
 };

@@ -38,7 +38,7 @@ jobs:
         with:
           # Build job mirrors the Docker runtime (Node 20). The prerender does
           # not import pixi.js, so the `navigator` global is not needed here.
-          node-version: 20
+          node-version: 22
           cache: 'npm'
       - run: npm ci
       - run: npm run build
