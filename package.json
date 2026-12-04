@@ -1,43 +1,42 @@
 {
-  "name": "flatland-td",
-  "version": "0.12.2",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "vite dev",
-    "build": "svelte-kit sync && vite build && node scripts/patch-adapter-node.mjs",
-    "preview": "vite preview",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:e2e": "npm run build && playwright test",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc --noEmit",
-    "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc --noEmit"
-  },
-  "devDependencies": {
-    "@playwright/test": "^1.61.0",
-    "@sveltejs/adapter-node": "^5.5.5",
-    "@sveltejs/kit": "^2.70.4",
-    "@sveltejs/vite-plugin-svelte": "^5.0.3",
-    "@types/better-sqlite3": "^7.6.13",
-    "@types/node": "^25.9.3",
-    "sharp": "^0.35.4",
-    "svelte": "^5.25.3",
-    "svelte-check": "^4.6.0",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.1",
-    "vitest": "^5.0.3"
-  },
-  "dependencies": {
-    "@fontsource/orbitron": "^5.2.8",
-    "@fontsource/rajdhani": "^5.2.7",
-    "bcryptjs": "^3.0.3",
-    "better-sqlite3": "^12.11.1",
-    "idb-keyval": "^6.2.1",
-    "pixi-filters": "^6.1.5",
-    "pixi.js": "^8.6.6"
-  },
-  "overrides": {
-    "cookie": "0.7.2"
-  }
+	"name": "flatland-td",
+	"version": "0.12.2",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite dev",
+		"build": "svelte-kit sync && vite build",
+		"preview": "vite preview",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:e2e": "npm run build && playwright test",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc --noEmit",
+		"typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc --noEmit"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.61.0",
+		"@sveltejs/adapter-node": "^6.0.6",
+		"@sveltejs/kit": "^3.5.0",
+		"@sveltejs/vite-plugin-svelte": "^7.0.0",
+		"@types/better-sqlite3": "^7.6.13",
+		"@types/node": "^25.9.3",
+		"sharp": "^0.35.4",
+		"svelte": "^5.57.1",
+		"svelte-check": "^4.6.0",
+		"typescript": "^6.0.3",
+		"vite": "^8.0.12",
+		"vitest": "^5.0.3"
+	},
+	"dependencies": {
+		"@fontsource/orbitron": "^5.2.8",
+		"@fontsource/rajdhani": "^5.2.7",
+		"bcryptjs": "^3.0.3",
+		"better-sqlite3": "^12.11.1",
+		"idb-keyval": "^6.2.1",
+		"pixi-filters": "^6.1.5",
+		"pixi.js": "^8.6.6"
+	},
+	"overrides": {
+		"cookie": "^2.0.1"
+	}
 }
-

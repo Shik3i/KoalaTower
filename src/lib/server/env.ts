@@ -1,4 +1,4 @@
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 
 export const SESSION_COOKIE_NAME = 'flatland_td_session';
 export const SESSION_TTL_DAYS = 30;

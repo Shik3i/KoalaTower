@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 // Force production mode for this file: a missing KOFI_WEBHOOK_SECRET must
 // disable the endpoint entirely. `vi.mock` is hoisted to the top of the file.
-vi.mock('$app/environment', () => ({ dev: false, browser: false, building: false, version: 'test' }));
+vi.mock('$app/env', () => ({ dev: false, browser: false, building: false, version: 'test' }));
 
 import { closeDatabase, openDatabase } from '../db';
 import { getCommunityBuff } from '../communityBuff';
